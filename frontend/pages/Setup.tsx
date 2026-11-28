@@ -18,6 +18,7 @@ export default function Setup({ onDone }: { onDone: () => void }) {
   return (
     <main className="center">
       <div style={{ justifySelf: 'center' }}><Logo size={56} /></div>
+      <p className="label" style={{ margin: 0 }}>Step 1 of 2</p>
       <h1>Welcome to Muhurat</h1>
       <p className="muted">What's your business called? This is the name on your calendar.</p>
       <form onSubmit={submit} style={{ display: 'grid', gap: 12, textAlign: 'left' }}>

@@ -5,7 +5,10 @@ import Shell from './components/Shell'
 import { authReady, useSession } from './lib/auth'
 import { useLoad } from './lib/api'
 import { WorkspaceContext, savedWorkspaceId } from './lib/workspace'
+import { skippedConnect } from './lib/connect'
 import Calendar from './pages/Calendar'
+import Connect from './pages/Connect'
+import ConnectCallback from './pages/ConnectCallback'
 import PostDetail from './pages/PostDetail'
 import PostForm from './pages/PostForm'
 import Settings from './pages/Settings'
@@ -30,7 +33,10 @@ function Signed() {
     <WorkspaceContext.Provider value={{ workspace, reload }}>
       <Shell>
         <Routes>
-          <Route path="/" element={<Calendar />} />
+          {/* New businesses go to step 2 (connect) first, unless they chose to skip it. */}
+          <Route path="/" element={workspace.channels.length || skippedConnect() ? <Calendar /> : <Navigate to="/connect" replace />} />
+          <Route path="/connect" element={<Connect />} />
+          <Route path="/connect/callback" element={<ConnectCallback />} />
           <Route path="/new" element={<PostForm />} />
           <Route path="/posts/:id" element={<PostDetail />} />
           <Route path="/posts/:id/edit" element={<PostForm />} />

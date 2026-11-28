@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-frontend/   React app (Vite). Pages: Calendar, PostForm (new + edit), PostDetail, Settings, Setup, SignIn
+frontend/   React app (Vite). Pages: SignIn, Setup (step 1), Connect + ConnectCallback (step 2), Calendar, PostForm (new + edit), PostDetail, Settings
 backend/    API and worker, in layers:
   routes.ts          method + path -> controller
   controllers/       HTTP only: read the request, call a service, write the response
@@ -45,6 +45,9 @@ All under `/api`, signed in with a Supabase Google token (`Authorization: Bearer
 | GET / POST | `/workspaces` | My businesses / create one `{ name }` |
 | GET | `/workspaces/:id` | One business with its connected accounts |
 | POST | `/workspaces/:id/media` | Upload a photo or video (body = the file) -> `{ url }` |
+| GET | `/workspaces/:id/connect?redirect=&state=` | Facebook login link |
+| POST | `/workspaces/:id/connect` | `{ code, redirect }` from Facebook -> the person's Pages and a 30-minute encrypted ticket |
+| POST | `/workspaces/:id/connect/page` | `{ ticket, pageId }` -> saves that Page and its Instagram |
 | GET | `/workspaces/:id/posts?month=2026-12` | Posts in a month, plus a week either side |
 | POST | `/workspaces/:id/posts` | New post (starts as draft) |
 | GET / PUT / DELETE | `/posts/:id` | A post with its history / edit / delete |

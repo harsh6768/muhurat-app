@@ -10,12 +10,13 @@ Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). 
 - Post page: media, caption, details, history, approve / back to draft / try again / delete
 - Scheduler with claim-before-send, 3 tries, stuck-post safety, heartbeat
 - Private calendar feed (.ics) for Google, Apple and Outlook calendars
-- Accounts connected with an existing token (`npm run add-channel`)
+- Onboarding: name the business, then Continue with Facebook (pick a Page, its Instagram comes with it); skip and connect later in Settings
+- Accounts can also be connected with an existing token (`npm run add-channel`)
 
 ## Next
 
 1. Deploy: API and worker on the EC2 server, Netlify for the app, Padharoji's own posts moved over from padharoji-social
-2. "Connect with Facebook" (Facebook Login for Business) once Meta business verification and app review pass
+2. Meta business verification and app review, so anyone (not only app testers) can Continue with Facebook
 3. Email when a post fails
 4. WhatsApp approval (needs a WhatsApp Business number)
 5. Templates and festival packs, Hindi captions

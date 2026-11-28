@@ -1,5 +1,6 @@
 // The business, its connected accounts, and the private calendar link.
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Workspace } from '../../shared/types'
 import { signOut } from '../lib/auth'
 import { saveWorkspaceId, useWorkspace } from '../lib/workspace'
@@ -28,8 +29,7 @@ export default function Settings({ workspaces }: { workspaces: Workspace[] }) {
             <dt>Instagram</dt><dd>{account('instagram')?.name ?? 'Not connected'}</dd>
             <dt>Facebook Page</dt><dd>{account('facebook')?.name ?? 'Not connected'}</dd>
           </dl>
-          {/* shortcut: accounts are connected by us (npm run add-channel) until Meta approves "Connect with Facebook". */}
-          {(!account('instagram') || !account('facebook')) && <p className="small muted">Connecting with one click comes soon. Until then, message us and we'll connect your accounts.</p>}
+          <Link className="btn" to="/connect" style={{ marginTop: 12 }}>{account('instagram') ? 'Change Page' : 'Connect Instagram and Facebook'}</Link>
         </section>
 
         <section className="panel">
