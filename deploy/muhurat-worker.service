@@ -1,0 +1,14 @@
+# systemd unit for the scheduler. See docs/scheduler.md.
+[Unit]
+Description=Muhurat scheduler (posts due posts every minute)
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/muhurat.env
+WorkingDirectory=/opt/muhurat
+ExecStart=/usr/bin/node dist-api/worker.mjs
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
