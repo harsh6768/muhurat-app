@@ -1,7 +1,7 @@
 // Small helpers for reading requests and writing responses.
 import { AppError } from './errors'
 
-const MAX_JSON = 100_000
+const MAX_JSON = 500_000 // a 60-post trip with long captions fits
 
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } })

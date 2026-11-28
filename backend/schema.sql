@@ -41,6 +41,17 @@ create table if not exists posts (
   error text,
   created_at timestamptz not null default now()
 );
+-- Trip mode: a set of posts made in one go from a trip's photos and videos (docs/trip-mode.md).
+create table if not exists trips (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references workspaces on delete cascade,
+  name text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists trips_workspace on trips (workspace_id, created_at desc);
+alter table posts add column if not exists trip_id uuid references trips on delete set null;
+create index if not exists posts_trip on posts (trip_id) where trip_id is not null;
+
 create index if not exists posts_calendar on posts (workspace_id, post_at);
 create index if not exists posts_due on posts (post_at) where status = 'approved';
 

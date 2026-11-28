@@ -85,6 +85,7 @@ export default function PostDetail() {
               <dt>Posts at</dt><dd>{istWhen(post.postAt)} IST</dd>
               <dt>Instagram</dt><dd>{post.toInstagram ? channel('instagram') ?? 'Not connected yet' : 'No'}{post.instagramId ? ' · live' : ''}</dd>
               <dt>Facebook</dt><dd>{post.toFacebook ? channel('facebook') ?? 'Not connected yet' : 'No'}{post.facebookId ? ' · live' : ''}</dd>
+              {post.tripId && <><dt>Trip</dt><dd><Link to={`/trips/${post.tripId}`}>See the whole trip</Link></dd></>}
             </dl>
           </section>
           <section className="panel"><h2>History</h2>

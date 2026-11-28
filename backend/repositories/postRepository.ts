@@ -2,15 +2,15 @@
 import type { Post, PostEvent, PostInput, PostStatus } from '../../shared/types'
 import { sql } from '../db'
 
-type Row = {
+export type Row = {
   id: string; workspace_id: string; type: Post['type']; caption: string; media: string[]; post_at: Date; to_instagram: boolean; to_facebook: boolean
-  status: PostStatus; attempts: number; instagram_id: string | null; facebook_id: string | null; error: string | null; created_at: Date
+  status: PostStatus; attempts: number; instagram_id: string | null; facebook_id: string | null; error: string | null; trip_id: string | null; created_at: Date
 }
 
-const toPost = (r: Row): Post => ({
+export const toPost = (r: Row): Post => ({
   id: r.id, workspaceId: r.workspace_id, type: r.type, caption: r.caption, media: r.media, postAt: r.post_at.toISOString(),
   toInstagram: r.to_instagram, toFacebook: r.to_facebook, status: r.status, attempts: r.attempts,
-  instagramId: r.instagram_id, facebookId: r.facebook_id, error: r.error, createdAt: r.created_at.toISOString(),
+  instagramId: r.instagram_id, facebookId: r.facebook_id, error: r.error, tripId: r.trip_id, createdAt: r.created_at.toISOString(),
 })
 
 export async function list(workspaceId: string, from: string, to: string): Promise<Post[]> {

@@ -21,6 +21,8 @@ const FEATURES = [
     points: ['Every step is written down on the post, so you know what happened', 'If it still fails, you see why in plain words and can try again with one tap'], img: 'laptop-detail.jpg', alt: 'Post detail with its history', phone: false, kinds: false },
   { title: "Your posting plan, in your phone's calendar.", text: 'Add one link to Google Calendar or your iPhone, and every scheduled post shows up next to your meetings. It updates by itself.',
     points: ['Works with Google Calendar, iPhone and Outlook', 'Share it with whoever handles your Instagram'], img: 'phone-calendar.jpg', alt: 'Muhurat calendar on a phone', phone: true, kinds: false },
+  { title: 'Back from a trip? Post all of it.', text: 'Add every photo and video from the trip at once. Muhurat groups them by the day they were taken, makes a carousel for each day and a Reel for each video, and spreads them over the coming days.',
+    points: ['Change any caption, or drop a post, before you save', 'Everything is saved as drafts. Approve the whole trip with one tap'], img: 'laptop-trip.jpg', alt: 'Trip mode: a trip split into daily posts', phone: false, kinds: false },
 ]
 
 const FAQ = [
@@ -141,6 +143,7 @@ export default function Home() {
             <li>Monthly calendar and approvals</li>
             <li>Automatic retries and post history</li>
             <li>Calendar link for your phone</li>
+            <li>Trip mode for whole albums</li>
           </ul>
         </div>
       </div></section>

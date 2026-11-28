@@ -14,6 +14,9 @@ import PostDetail from './pages/PostDetail'
 import PostForm from './pages/PostForm'
 import Settings from './pages/Settings'
 import Setup from './pages/Setup'
+import TripDetail from './pages/TripDetail'
+import TripNew from './pages/TripNew'
+import Trips from './pages/Trips'
 
 export default function App() {
   const { session, ready } = useSession()
@@ -40,6 +43,9 @@ function Signed() {
           <Route path="/new" element={<PostForm />} />
           <Route path="/posts/:id" element={<PostDetail />} />
           <Route path="/posts/:id/edit" element={<PostForm />} />
+          <Route path="/trips" element={<Trips />} />
+          <Route path="/trips/new" element={<TripNew />} />
+          <Route path="/trips/:id" element={<TripDetail />} />
           <Route path="/settings" element={<Settings workspaces={data} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

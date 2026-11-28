@@ -7,6 +7,8 @@ Built first for Indian small businesses (starting with wedding vendors). Padharo
 | --- | --- |
 | Run it on your computer, tests, settings | [docs/setup.md](docs/setup.md) |
 | How the code is organised, data and post statuses | [docs/architecture.md](docs/architecture.md) |
+| Every flow step by step, with diagrams | [docs/flows.md](docs/flows.md) |
+| Trip mode: a whole trip's photos, posted day by day | [docs/trip-mode.md](docs/trip-mode.md) |
 | The scheduler: how posts go out on time, retries, deploying it | [docs/scheduler.md](docs/scheduler.md) |
 | What's built and what comes next | [docs/roadmap.md](docs/roadmap.md) |
 

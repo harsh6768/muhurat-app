@@ -2,6 +2,7 @@
 import * as calendar from './controllers/calendarController'
 import * as health from './controllers/healthController'
 import * as posts from './controllers/postController'
+import * as trips from './controllers/tripController'
 import * as workspaces from './controllers/workspaceController'
 
 type Handler = (req: Request, ...params: string[]) => Promise<Response>
@@ -20,6 +21,10 @@ export const routes: [method: string, path: string, handler: Handler][] = [
   ['PUT', '/posts/:id', posts.update],
   ['DELETE', '/posts/:id', posts.remove],
   ['POST', '/posts/:id/:action', posts.move],
+  ['GET', '/workspaces/:id/trips', trips.list],
+  ['POST', '/workspaces/:id/trips', trips.create],
+  ['GET', '/trips/:id', trips.get],
+  ['POST', '/trips/:id/approve', trips.approveAll],
   ['GET', '/calendar/:file', calendar.feed],
   ['GET', '/health', health.ping],
 ]

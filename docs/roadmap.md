@@ -11,6 +11,8 @@ Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). 
 - Scheduler with claim-before-send, 3 tries, stuck-post safety, heartbeat
 - Private calendar feed (.ics) for Google, Apple and Outlook calendars
 - Onboarding: name the business, then Continue with Facebook (pick a Page, its Instagram comes with it); skip and connect later in Settings
+- Trip mode: add a whole trip's photos and videos, get one post per day (carousel) and a Reel per video, spread over the coming days as drafts, Approve all ([trip-mode.md](trip-mode.md))
+- Homepage for signed-out visitors
 - Accounts can also be connected with an existing token (`npm run add-channel`)
 
 ## Next
@@ -24,7 +26,7 @@ Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). 
 
 ## Not now
 
-Stats, teams, Google Calendar sign-in (the .ics feed covers it), X or LinkedIn, AI captions, music on Reels.
+Stats, teams, Google Calendar sign-in (the .ics feed covers it), X or LinkedIn, music on Reels. AI captions come first in Trip mode (see trip-mode.md, Later).
 
 ## Homepage
 
