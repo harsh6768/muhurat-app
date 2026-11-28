@@ -1,4 +1,4 @@
-// Sign-in, then pick or create a business, then the app.
+// Signed out: the homepage. Signed in: pick or create a business, then the app.
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import type { Workspace } from '../shared/types'
 import Shell from './components/Shell'
@@ -7,19 +7,19 @@ import { useLoad } from './lib/api'
 import { WorkspaceContext, savedWorkspaceId } from './lib/workspace'
 import { skippedConnect } from './lib/connect'
 import Calendar from './pages/Calendar'
+import Home from './pages/Home'
 import Connect from './pages/Connect'
 import ConnectCallback from './pages/ConnectCallback'
 import PostDetail from './pages/PostDetail'
 import PostForm from './pages/PostForm'
 import Settings from './pages/Settings'
 import Setup from './pages/Setup'
-import SignIn from './pages/SignIn'
 
 export default function App() {
   const { session, ready } = useSession()
   if (!ready) return null
   // Without Supabase settings (local development) the API uses DEV_USER_EMAIL instead of a sign-in.
-  if (authReady && !session) return <SignIn />
+  if (authReady && !session) return <Home />
   return <BrowserRouter><Signed /></BrowserRouter>
 }
 

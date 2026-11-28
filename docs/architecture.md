@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-frontend/   React app (Vite). Pages: SignIn, Setup (step 1), Connect + ConnectCallback (step 2), Calendar, PostForm (new + edit), PostDetail, Settings
+frontend/   React app (Vite). Pages: Home (homepage for signed-out visitors; Start free = Google sign-in; styles in home.css, scoped under .home; media in public/home/), Setup (step 1), Connect + ConnectCallback (step 2), Calendar, PostForm (new + edit), PostDetail, Settings
 backend/    API and worker, in layers:
   routes.ts          method + path -> controller
   controllers/       HTTP only: read the request, call a service, write the response

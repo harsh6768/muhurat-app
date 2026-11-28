@@ -25,3 +25,7 @@ Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). 
 ## Not now
 
 Stats, teams, Google Calendar sign-in (the .ics feed covers it), X or LinkedIn, AI captions, music on Reels.
+
+## Homepage
+
+Live for signed-out visitors (frontend/pages/Home.tsx). Only built features are promised. When WhatsApp approval or festival reminders ship, drop their "Coming soon" label. Swap the ₹0 early-access block when real plans exist. Screenshots in public/home/ come from the app; retake them when screens change.

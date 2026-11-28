@@ -25,7 +25,7 @@
 
 ## How a new business signs up
 
-1. Sign in with Google.
+1. On the homepage, tap Start free (or Sign in) and sign in with Google.
 2. Step 1 of 2: name the business.
 3. Step 2 of 2: a short "before you start" check (Instagram is a Business or Creator account, linked to a Facebook Page,
    and you are an admin of that Page), then **Continue with Facebook**. Facebook sends them back to `/connect/callback`,
