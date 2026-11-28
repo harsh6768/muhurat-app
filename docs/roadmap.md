@@ -1,0 +1,26 @@
+# Roadmap
+
+Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). MVP target: 6 to 8 weeks.
+
+## Built (first round)
+
+- Google sign-in, one business per owner, business switcher
+- Calendar: month grid on laptop, week strip and list on phone, status colours
+- New and edit post: photo, carousel or Reel upload, caption with Instagram's limits, IST date and time, Instagram/Facebook choice, live preview
+- Post page: media, caption, details, history, approve / back to draft / try again / delete
+- Scheduler with claim-before-send, 3 tries, stuck-post safety, heartbeat
+- Private calendar feed (.ics) for Google, Apple and Outlook calendars
+- Accounts connected with an existing token (`npm run add-channel`)
+
+## Next
+
+1. Deploy: API and worker on the EC2 server, Netlify for the app, Padharoji's own posts moved over from padharoji-social
+2. "Connect with Facebook" (Facebook Login for Business) once Meta business verification and app review pass
+3. Email when a post fails
+4. WhatsApp approval (needs a WhatsApp Business number)
+5. Templates and festival packs, Hindi captions
+6. Plans and payments (Razorpay, UPI autopay)
+
+## Not now
+
+Stats, teams, Google Calendar sign-in (the .ics feed covers it), X or LinkedIn, AI captions, music on Reels.
