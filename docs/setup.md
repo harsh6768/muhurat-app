@@ -25,6 +25,8 @@
 
 ## How a new business signs up
 
+The full guide (customer steps, what we do per customer, Meta review, support answers) is [onboarding.md](onboarding.md). In short:
+
 1. On the homepage, tap Start free (or Sign in) and sign in with Google.
 2. Step 1 of 2: name the business.
 3. Step 2 of 2: a short "before you start" check (Instagram is a Business or Creator account, linked to a Facebook Page,

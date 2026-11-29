@@ -5,6 +5,7 @@ Built first for Indian small businesses (starting with wedding vendors). Padharo
 
 | Topic | Page |
 | --- | --- |
+| Onboarding a new customer: their steps, ours, and Meta review | [docs/onboarding.md](docs/onboarding.md) |
 | Run it on your computer, tests, settings | [docs/setup.md](docs/setup.md) |
 | How the code is organised, data and post statuses | [docs/architecture.md](docs/architecture.md) |
 | Every flow step by step, with diagrams | [docs/flows.md](docs/flows.md) |

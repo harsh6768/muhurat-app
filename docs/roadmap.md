@@ -19,10 +19,11 @@ Plan: "Social auto-posting as a product" (Claude Doc in the Padharoji project). 
 
 1. Deploy: API and worker on the EC2 server, Netlify for the app, Padharoji's own posts moved over from padharoji-social
 2. Meta business verification and app review, so anyone (not only app testers) can Continue with Facebook
-3. Email when a post fails
-4. WhatsApp approval (needs a WhatsApp Business number)
-5. Templates and festival packs, Hindi captions
-6. Plans and payments (Razorpay, UPI autopay)
+3. Pages Meta review needs: privacy policy, data deletion, terms; a Disconnect button in Settings ([onboarding.md](onboarding.md) Part B)
+4. Email when a post fails
+5. WhatsApp approval (needs a WhatsApp Business number)
+6. Templates and festival packs, Hindi captions
+7. Plans and payments (Razorpay, UPI autopay)
 
 ## Not now
 
