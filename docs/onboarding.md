@@ -12,6 +12,8 @@ The screens and API behind each step are in [flows.md](flows.md), flows 1 and 2.
 
 ## Part A: Getting started with Muhurat (for the customer)
 
+> **The friendlier version with a screenshot of every screen is [getting-started.md](getting-started.md). Send customers that one.** This part is the short text version.
+
 ### What you need (5 minutes)
 
 | You need | Why | How to check or fix |
