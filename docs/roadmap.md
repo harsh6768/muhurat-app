@@ -31,4 +31,15 @@ Stats, teams, Google Calendar sign-in (the .ics feed covers it), X or LinkedIn, 
 
 ## Homepage
 
-Live for signed-out visitors (frontend/pages/Home.tsx). Only built features are promised. When WhatsApp approval or festival reminders ship, drop their "Coming soon" label. Swap the ₹0 early-access block when real plans exist. Screenshots in public/home/ come from the app; retake them when screens change.
+Live for signed-out visitors (frontend/pages/Home.tsx). Only built features are promised. When WhatsApp approval or festival reminders ship, drop their "Coming soon" label. Swap the ₹0 early-access block when real plans exist.
+
+The top of the page is a live demo of the real app, so visitors see exactly what they get before signing in:
+
+- Five tabs: Calendar, New post, Approve and history, Trip mode, Accounts and calendar link.
+- Each tab plays its screen and points at each part in turn: the screen dims, a box moves to the part, a tap shows on it, and a label says what it does. The list beside it names every part, and tapping one jumps there.
+- Laptop screens on wide screens, phone screens on phones (under 700 px). After the last part of a tab it moves to the next tab.
+- It only plays while it is on screen, has a Pause button, and stays still for people who turn off motion.
+
+Below it: what happens to one post (Draft, Waiting for OK, Approved, Posted), retries and Instagram's rules, built for India, getting started, ₹0 pricing, FAQ.
+
+Screens and pointer boxes: frontend/lib/homeDemo.ts lists each screen in public/home/ (demo-*.jpg laptop 1600x1000, demo-ph-*.jpg phone 520x1125) with the boxes to point at, as % of the screen. They come from the app running locally with the sample business "Rangrez Studio"; the boxes are measured with Playwright (element box divided by the window size). When a screen changes, retake it and its boxes together. frontend/tests/home.test.tsx checks every screen file exists and every box stays inside its screen.
