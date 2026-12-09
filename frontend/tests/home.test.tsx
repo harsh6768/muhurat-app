@@ -13,6 +13,15 @@ describe('homepage', () => {
   it('has a way to start from the top and the bottom', () => {
     expect(html.match(/Start free with Google/g)?.length).toBe(2)
   })
+  it('talks about real situations and shows the steps, like the Padharoji homepage', () => {
+    expect(html).toContain('Sound familiar?')
+    expect(html).toContain('Three steps, then get back to your business.')
+    expect(html.match(/class="reveal/g)?.length).toBeGreaterThan(10)
+    expect(html).toContain('data-speed=')
+  })
+  it('never shows a testimonial or a customer count, since we have none yet', () => {
+    expect(html).not.toMatch(/testimonial|trusted by|\d[\d,]* (businesses|customers|users)/i)
+  })
   it('opens with the live demo on the first feature, with a pause button', () => {
     expect(html).toContain('role="tablist"')
     expect(html.match(/role="tab"/g)?.length).toBe(DEMO.length)

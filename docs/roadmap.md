@@ -40,7 +40,9 @@ The top of the page is a live demo of the real app, so visitors see exactly what
 - Laptop screens on wide screens, phone screens on phones (under 700 px). After the last part of a tab it moves to the next tab.
 - It only plays while it is on screen, has a Pause button, and stays still for people who turn off motion.
 
-Brand look (home.css, comment at the top): the idea is a muhurat clock. A night-aubergine hero band with a clock dial whose marigold hand sweeps to 8 PM, the moment a post goes out; the same night colour for the pricing card and footer. Marigold is kept for that moment and the main buttons only; the app's lavender and orchid stay for everything else. Headings and big numbers in Fraunces, body in Plus Jakarta Sans. The tagline "Har post, sahi muhurat mein." sits above the headline and in the footer.
+Look and motion follow the Padharoji homepage (home.css has the full note at the top). The idea is a muhurat clock: a night-aubergine hero with a clock dial whose marigold hand sweeps to 8 PM. Marigold is kept for that moment and the main buttons. Fraunces for headings, Plus Jakarta Sans for body text. Motion: the hero rises in, sections fade up as they come on screen (.reveal), the dial, phone and floating cards drift at different speeds (parallax, data-speed), the "Three steps" line draws itself as you scroll, and a ribbon of business types scrolls by. All of it is off for people who turn off motion.
+
+Order: hero (badge, headline, two buttons, three ticks, phone playing a real Reel with "Scheduled" and "Posted on time" cards), Sound familiar? (three real situations), the live app demo, features, three steps, what happens to one post, built for India, pricing, FAQ, closing call. Copy is written the Padharoji way: real situations in the customer's words, plain sentences, no invented customers or numbers.
 
 Below it: what happens to one post (Draft, Waiting for OK, Approved, Posted), retries and Instagram's rules, built for India, getting started, ₹0 pricing, FAQ.
 
