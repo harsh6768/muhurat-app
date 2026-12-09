@@ -108,6 +108,21 @@ function Demo() {
   )
 }
 
+/** The brand picture: a clock face whose hand sweeps to 8 PM, the moment the post goes out. Decorative. */
+function Dial({ className = '' }: { className?: string }) {
+  const ticks = Array.from({ length: 60 }, (_, i) => i)
+  return (
+    <svg className={`dial ${className}`} viewBox="-120 -120 240 240" aria-hidden>
+      <circle r="116" className="rim" />
+      <circle r="92" className="face" />
+      {ticks.map((i) => <line key={i} y1={i % 5 ? -104 : -98} y2="-110" transform={`rotate(${i * 6})`} className={i % 5 ? 'tk' : 'tk big'} />)}
+      <path d="M0 -80 A80 80 0 1 1 -69.3 40" className="arc" pathLength="1" />
+      <g className="hand"><line y1="12" y2="-72" /><circle r="6" /></g>
+      <circle cx="-69.3" cy="40" r="7" className="dot" />
+    </svg>
+  )
+}
+
 export default function Home() {
   const [error, setError] = useState('')
   const start = () => { setError(''); signInWithGoogle('/').catch((e: Error) => setError(e.message)) }
@@ -121,7 +136,8 @@ export default function Home() {
         <div className="right"><button className="signin" onClick={start}>Sign in</button><button className="hbtn pri" onClick={start}>Start free</button></div>
       </div></nav>
 
-      <header className="hero"><div className="wrap">
+      <header className="hero"><Dial /><div className="wrap">
+        <p className="tagline" lang="hi-Latn">Har post, sahi muhurat mein.</p>
         <h1>Plan a month of Instagram and Facebook posts in one sitting.</h1>
         <div className="herorow">
           <p className="lead">Muhurat posts your Reels, photos and carousels at the exact time you picked, in Indian time, even when your phone is off. This is the app you get. Pick a feature below to see it.</p>
@@ -214,13 +230,15 @@ export default function Home() {
         </div>
       </div></section>
 
-      <div className="end"><div className="wrap">
+      <div className="end"><Dial className="small" /><div className="wrap">
         <h2>Pick the time once. We'll be there.</h2>
         <Start />
       </div></div>
 
       <footer><div className="wrap">
-        <span>© {new Date().getFullYear()} Muhurat. Made in India.</span>
+        <div className="fbrand"><a className="logo" href="/"><Logo size={24} />Muhurat</a><p lang="hi-Latn">Har post, sahi muhurat mein.</p></div>
+        <div className="flinks"><a href="#tour">See the app</a><a href="#journey">How it works</a><a href="#price">Pricing</a><a href="#faq">FAQ</a></div>
+        <span className="copy">© {new Date().getFullYear()} Muhurat. Made in India.</span>
       </div></footer>
     </div>
   )
