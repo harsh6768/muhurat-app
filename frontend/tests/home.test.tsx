@@ -13,11 +13,13 @@ describe('homepage', () => {
   it('has a way to start from the top and the bottom', () => {
     expect(html.match(/Start free with Google/g)?.length).toBe(2)
   })
-  it('talks about real situations and shows the steps, like the Padharoji homepage', () => {
-    expect(html).toContain('Sound familiar?')
-    expect(html).toContain('Three steps, then get back to your business.')
-    expect(html.match(/class="reveal/g)?.length).toBeGreaterThan(10)
-    expect(html).toContain('data-speed=')
+  it('has the live posting timetable in the hero and a numbered index of what you get', () => {
+    expect(html).toContain('Rangrez Studio · sample week')
+    expect(html.match(/class="tt-row/g)?.length).toBe(6)
+    expect(html).toMatch(/<span class="mono n">07<\/span>/)
+  })
+  it('does not use the words we keep out of our copy', () => {
+    expect(html).not.toMatch(/elevate|unleash|seamless|game.?changer|next.?gen|revolutioni/i)
   })
   it('never shows a testimonial or a customer count, since we have none yet', () => {
     expect(html).not.toMatch(/testimonial|trusted by|\d[\d,]* (businesses|customers|users)/i)
