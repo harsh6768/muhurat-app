@@ -1,4 +1,4 @@
-// Pieces of the homepage: the live app demo (real screens with a spotlight, tap and label) and the live posting timetable in the hero.
+// Pieces of the homepage: the live app demo (real screens with a spotlight, tap and label), the live posting timetable and the clock dial.
 import { useEffect, useRef, useState } from 'react'
 import { DEMO, stepsOf } from '../lib/homeDemo'
 
@@ -158,3 +158,18 @@ export function Timetable() {
     </div>
   )
 }
+/** The brand picture: a clock face whose hand sweeps to 8 PM, the moment the post goes out. Decorative. */
+export function Dial({ className = '' }: { className?: string }) {
+  const ticks = Array.from({ length: 60 }, (_, i) => i)
+  return (
+    <svg className={`dial ${className}`} viewBox="-120 -120 240 240" aria-hidden>
+      <circle r="116" className="rim" />
+      <circle r="92" className="face" />
+      {ticks.map((i) => <line key={i} y1={i % 5 ? -104 : -98} y2="-110" transform={`rotate(${i * 6})`} className={i % 5 ? 'tk' : 'tk big'} />)}
+      <path d="M0 -80 A80 80 0 1 1 -69.3 40" className="arc" pathLength="1" />
+      <g className="hand"><line y1="12" y2="-72" /><circle r="6" /></g>
+      <circle cx="-69.3" cy="40" r="7" className="dot" />
+    </svg>
+  )
+}
+

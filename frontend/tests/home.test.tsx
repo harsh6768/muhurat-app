@@ -16,7 +16,9 @@ describe('homepage', () => {
   it('has the live posting timetable in the hero and a numbered index of what you get', () => {
     expect(html).toContain('Rangrez Studio · sample week')
     expect(html.match(/class="tt-row/g)?.length).toBe(6)
-    expect(html).toMatch(/<span class="mono n">07<\/span>/)
+    expect(html).toMatch(/<span class="n">07<\/span>/)
+    expect(html).toContain("Sound familiar?")
+    expect(html).toContain("class=\"stage3d\"")
   })
   it('does not use the words we keep out of our copy', () => {
     expect(html).not.toMatch(/elevate|unleash|seamless|game.?changer|next.?gen|revolutioni/i)
