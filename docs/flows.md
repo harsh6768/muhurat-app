@@ -28,6 +28,7 @@ flowchart TD
 ```
 
 - Signed out, `App.tsx` shows only the homepage. Every "Start free" button signs in with Google and comes back to `/`.
+- The public website (its own repo, muhurat-website) links its "Start free" buttons to `/?signin=google`. Signed out, the app then goes straight to Google sign-in instead of showing its own homepage. If sign-in can't start, it drops the query and shows the homepage.
 - Signed in, `App.tsx` loads `GET /workspaces`. None yet: Setup. Otherwise the saved business (or the first one).
 - "Skip for now" is remembered on the device (`lib/connect.ts`). Settings has "Connect" for later.
 - Locally, without Supabase settings, `DEV_USER_EMAIL` stands in for sign-in (the server refuses to start with it set).

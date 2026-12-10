@@ -1,8 +1,9 @@
 // Signed out: the homepage. Signed in: pick or create a business, then the app.
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import type { Workspace } from '../shared/types'
 import Shell from './components/Shell'
-import { authReady, useSession } from './lib/auth'
+import { authReady, signInWithGoogle, useSession } from './lib/auth'
 import { useLoad } from './lib/api'
 import { WorkspaceContext, savedWorkspaceId } from './lib/workspace'
 import { skippedConnect } from './lib/connect'
@@ -22,8 +23,20 @@ export default function App() {
   const { session, ready } = useSession()
   if (!ready) return null
   // Without Supabase settings (local development) the API uses DEV_USER_EMAIL instead of a sign-in.
-  if (authReady && !session) return <Home />
+  if (authReady && !session) return <SignedOut />
   return <BrowserRouter><Signed /></BrowserRouter>
+}
+
+/** The website's "Start free" buttons open /?signin=google: go straight to Google instead of showing the homepage. */
+export const wantsSignIn = (search: string) => new URLSearchParams(search).get('signin') === 'google'
+
+function SignedOut() {
+  const [going, setGoing] = useState(() => wantsSignIn(location.search))
+  useEffect(() => {
+    if (!going) return
+    signInWithGoogle('/').catch(() => { history.replaceState(null, '', '/'); setGoing(false) })
+  }, [going])
+  return going ? null : <Home />
 }
 
 function Signed() {
